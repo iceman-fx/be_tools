@@ -1,0 +1,5 @@
+{
+    "name": "icemanfx/be_tools",
+    "description": "Backend-Tools für REDAXO. Dieser Branch ist die REDAXO-5-Version, die REDAXO-6-Version liegt auf main.",
+    "license": "MIT"
+}
