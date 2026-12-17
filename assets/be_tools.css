@@ -1,0 +1,157 @@
+/* Einstellungen */
+.bet-row { display: flex; gap: 15px; align-items: center; padding: 6px 0; margin: 0; font-weight: normal; }
+.bet-row > span:first-child { flex: 0 0 180px; font-weight: 600; }
+.bet-row select { width: auto; min-width: 0; flex: 0 1 320px; }
+.bet-columns { display: grid; gap: var(--rex-gutter, 30px); align-items: start; }
+@media (min-width: 1200px) { .bet-columns { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.bet-columns > div { min-width: 0; }
+/* Schalter wie in SEO & Meta, auch für „aktiv“ in der Zeitsteuerung */
+.bet-toggle, .bet-check { display: inline-flex; align-items: center; gap: 8px; }
+.bet-toggle input[type=checkbox], .bet-check input[type=checkbox] { -webkit-appearance: none; appearance: none; flex: none; width: 3em; height: 1.5em; margin: 0; border: 0; border-radius: 1.5em; background: #bbb; position: relative; cursor: pointer; transition: background .1s; }
+.bet-toggle input[type=checkbox]::before, .bet-check input[type=checkbox]::before { content: ''; position: absolute; top: .15em; left: .15em; width: 1.2em; height: 1.2em; border-radius: 50%; background: #fff; box-shadow: 0 1px rgba(0, 0, 0, .4); transition: left .1s; }
+.bet-toggle input[type=checkbox]:checked, .bet-check input[type=checkbox]:checked { background: #5791ce; }
+.bet-toggle input[type=checkbox]:checked::before, .bet-check input[type=checkbox]:checked::before { left: 1.65em; }
+.bet-toggle input[type=checkbox]:checked::after, .bet-check input[type=checkbox]:checked::after { content: none; }
+.bet-info th { width: 220px; }
+
+/* Strukturbaum: eine Box wie die übrigen Boxen des Backends, die Spalte selbst zeigt den Seitenhintergrund */
+.bet-tree { display: flex; flex-direction: column; min-width: 0; color: var(--rex-color-text); }
+.bet-tree-left, .bet-tree-right { flex: 0 0 280px; width: 280px; padding-top: var(--rex-topbar-height); }
+.bet-tree-left { padding-left: 15px; }
+.bet-tree-right { padding-right: 15px; }
+.bet-tree-top { margin: 0 15px; }
+.bet-tree .bet-tree-card { display: flex; flex-direction: column; margin: 15px 0; min-height: 0; }
+.bet-tree .bet-tree-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bet-tree-title { color: inherit; font-weight: 600; }
+.bet-tree-toggle { border: 0; background: none; color: inherit; cursor: pointer; padding: 0 4px; }
+.bet-tree .bet-tree-content { display: flex; flex-direction: column; gap: 8px; padding: 8px; min-height: 0; background: var(--rex-color-surface-subtle); }
+.bet-tree .rex-input.bet-tree-search { height: 30px; padding: 3px 8px; font-size: 13px; border-color: var(--rex-color-border); box-shadow: none; }
+.bet-tree-status { margin: 0; font-size: 90%; color: var(--rex-color-text-muted); }
+.bet-tree-status:empty { display: none; }
+.bet-tree .bet-tree-box.wunderbaum { height: calc(100vh - 210px); min-height: 200px; }
+.bet-tree-top .bet-tree-box.wunderbaum { height: 250px; min-height: 0; }
+.bet-tree.bet-closed .bet-tree-content, .bet-tree.bet-closed .bet-tree-title { display: none; }
+.bet-tree-left.bet-closed, .bet-tree-right.bet-closed { flex-basis: 55px; width: 55px; }
+.bet-tree-box.wunderbaum { border: 0; --wb-background-color: transparent; --wb-node-text-color: var(--rex-color-text); background: transparent; color: var(--rex-color-text); }
+.bet-tree-box .wb-row { cursor: pointer; }
+/* ohne Zeilenrahmen: er schnitt die Linien ab und ließ zwischen den Zeilen Lücken */
+.bet-tree .bet-tree-box.wunderbaum .wb-row { border: 0 !important; outline: 0 !important; }
+.bet-tree .bet-tree-box.wunderbaum .wb-row .wb-node { height: 22px !important; }
+/* die Bibliothek gibt den Zellen eine feste Höhe von 20px, zwischen den Linien blieben sonst 2px frei */
+.bet-tree .bet-tree-box.wunderbaum .wb-node > i.wb-indent { height: 22px !important; }
+.bet-tree-box .wb-row .wb-node { box-sizing: border-box; padding-right: 14px; display: flex; align-items: center; }
+.bet-tree-box .wb-node > i { flex: none; }
+.bet-tree-box .wb-node > i.wb-icon { width: 18px; margin-right: 5px; text-align: center; color: var(--rex-color-link); }
+.bet-tree-box .wb-row.bet-offline .wb-node > i.wb-icon { color: var(--rex-color-text-muted); opacity: .7; }
+.bet-tree-box .wb-node > i.wb-expander { color: var(--rex-color-text-muted); font-size: 11px; }
+.bet-tree-box .wb-node > i.wb-indent { position: relative; align-self: stretch; }
+/* Dreiecke mittig über der senkrechten Linie; die Linien füllen die ganze Zeilenhöhe */
+.bet-tree-box .wb-node > i.wb-expander:not(.wb-indent) { display: flex; justify-content: center; align-items: center; }
+.bet-tree-box .wb-node > i:is(.bet-line, .bet-tee, .bet-elbow)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - .5px); border-left: 1px solid var(--rex-color-text-muted); }
+.bet-tree-box .wb-node > i.bet-elbow::before { bottom: calc(50% - .5px); }
+.bet-tree-box .wb-node > i:is(.bet-tee, .bet-elbow, .bet-stub)::after { content: ""; position: absolute; top: calc(50% - .5px); left: calc(50% - .5px); right: 0; border-top: 1px solid var(--rex-color-text-muted); }
+.bet-tree-box .wb-node > i.bet-stub::after { left: 0; right: 15%; }
+/* ohne Innenabstand, sonst zerreißt die Hervorhebung die Wörter */
+.bet-tree-box .wb-title mark { padding: 0; }
+/* schmale Desktops: der Baum braucht weniger Platz, breite Tabellen scrollen in ihrem Kasten */
+@media (min-width: 992px) and (max-width: 1399px) {
+    .bet-tree-left, .bet-tree-right { flex-basis: 220px; width: 220px; }
+    .rex-shell:has(> .bet-tree) .rex-main section.rex-section:has(> .rex-table) { overflow-x: auto; }
+}
+.bet-tree-box.wunderbaum .wb-row:hover { background: var(--rex-color-accent-subtle); }
+.bet-tree-box.wunderbaum .wb-row.wb-active { background: var(--rex-color-accent-subtle); box-shadow: inset 3px 0 0 var(--rex-color-accent); }
+.bet-tree-box.wunderbaum .wb-row.wb-active .wb-icon { color: var(--rex-color-accent); }
+.bet-tree .bet-tree-box.wunderbaum:focus-within .wb-row.wb-focus { background: var(--rex-color-accent-subtle); box-shadow: inset 3px 0 0 var(--rex-color-focus); }
+.bet-tree-box .wb-row.bet-offline .wb-title { opacity: .55; font-style: italic; }
+.bet-tree-box .wb-row.bet-start .wb-title { font-weight: 600; }
+.bet-tree-box.bet-short .wb-title { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
+/* die Bibliothek gibt dem Titel die volle Breite, die ID stünde sonst außerhalb */
+.bet-tree-box .wb-row .wb-node .wb-title { width: auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bet-id { flex: none; margin-left: 4px; font-size: 85%; color: var(--rex-color-text-muted); }
+.bet-menu { position: fixed; z-index: 2000; min-width: 200px; padding: 4px 0; background: var(--rex-color-surface-raised); border: 1px solid var(--rex-color-border-strong); box-shadow: 0 6px 20px rgb(0 0 0 / .2); }
+.bet-menu[hidden] { display: none; }
+.bet-menu button { display: block; width: 100%; border: 0; background: none; color: var(--rex-color-text); text-align: left; padding: 6px 14px; cursor: pointer; }
+.bet-menu button > i { display: inline-block; width: 18px; margin-right: 8px; text-align: center; color: var(--rex-color-text-muted); }
+.bet-menu button > i.bet-danger { color: var(--rex-color-danger); }
+.bet-menu button:hover, .bet-menu button:focus { background: var(--rex-color-accent-subtle); }
+@media (min-width: 992px) {
+    .bet-tree-left.bet-tree-fixed, .bet-tree-right.bet-tree-fixed { position: sticky; top: 0; height: 100vh; }
+    /* fixiert füllt die Box die ganze Fensterhöhe */
+    .bet-tree-left.bet-tree-fixed .bet-tree-card, .bet-tree-right.bet-tree-fixed .bet-tree-card { flex: 1; }
+    .bet-tree-left.bet-tree-fixed .bet-tree-content, .bet-tree-right.bet-tree-fixed .bet-tree-content { flex: 1; }
+    .bet-tree-left.bet-tree-fixed .bet-tree-box.wunderbaum, .bet-tree-right.bet-tree-fixed .bet-tree-box.wunderbaum { flex: 1 1 0; height: 0; }
+    .bet-tree-left.bet-closed .bet-tree-card, .bet-tree-right.bet-closed .bet-tree-card { flex: 0 0 auto; }
+        .bet-tree-top.bet-tree-fixed { position: sticky; top: var(--rex-topbar-height); z-index: 900; }
+}
+@media (max-width: 991px) {
+    .bet-tree-left, .bet-tree-right { display: none; }
+}
+
+/* Zeitsteuerung */
+.bet-timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 10px; margin-bottom: 10px; border: 1px solid var(--rex-color-border); background: var(--rex-color-surface-subtle); }
+.bet-timer[hidden] { display: none; }
+.bet-timer-group { margin-right: 4px; }
+.rex-button.bet-timer-toggle.bet-active { background: var(--rex-color-accent); color: var(--rex-color-on-accent); }
+.bet-timer label { margin: 0; }
+.bet-timer .rex-input { width: auto; }
+.bet-timer-info { margin: 0 0 10px; padding: 4px 10px; background: var(--rex-color-success-subtle); }
+.bet-timer-info.bet-hidden-now { background: var(--rex-color-accent-subtle); }
+
+/* Navigation und Seiten */
+.bet-pin { align-self: flex-end; border: 0; background: none; color: var(--rex-sidebar-text, inherit); opacity: .6; cursor: pointer; padding: 6px 12px; }
+.bet-pin[aria-pressed="true"] { opacity: 1; }
+.bet-collapse { white-space: nowrap; border: 0; background: none; padding: 0; color: inherit; font: inherit; text-transform: inherit; cursor: pointer; width: 100%; text-align: left; }
+.bet-collapse::after { content: "\25BE"; float: right; }
+.bet-collapse[aria-expanded="false"]::after { content: "\25B8"; }
+.rex-sidebar-list.bet-closed { display: none; }
+.bet-top { position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--rex-color-accent); color: var(--rex-color-on-accent); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .2s; }
+.bet-top.bet-show { opacity: 1; visibility: visible; }
+@media (min-width: 992px) {
+    /* schmale Navigation wie unter REDAXO 5: 55 px, gleiche Zeilenhöhen in beiden Zuständen, Beschriftung blendet nach */
+    body.bet-minnav .rex-sidebar-inner { width: var(--rex-sidebar-width); }
+    body.bet-minnav .rex-sidebar-title { white-space: nowrap; overflow: hidden; }
+    body.bet-minnav:not(.bet-pinned) .rex-sidebar { width: 55px; overflow-x: hidden; }
+    body.bet-minnav:not(.bet-pinned) .rex-sidebar:hover, body.bet-minnav:not(.bet-pinned) .rex-sidebar:focus-within { width: var(--rex-sidebar-width); }
+    body.bet-minnav:not(.bet-pinned) .rex-sidebar:not(:hover):not(:focus-within) :is(.rex-sidebar-title, .bet-label, .rex-sidebar-list a > :not(i, .bet-label)) { opacity: 0; }
+    body.bet-ready.bet-minnav .rex-sidebar, body.bet-ready.bet-minnav .rex-topbar { transition: width .25s ease, left .25s ease; }
+    body.bet-ready.bet-minnav .rex-footer { transition: margin .25s ease; }
+    body.bet-ready.bet-minnav :is(.rex-sidebar-title, .bet-label) { transition: opacity .15s ease; }
+    body.bet-ready.bet-minnav .rex-sidebar:is(:hover, :focus-within) :is(.rex-sidebar-title, .bet-label) { transition-delay: .15s; }
+
+    /* Sidebar im Editiermodus: Griffleiste wie unter REDAXO 5, sie öffnet erst nach kurzem Verweilen */
+    body.bet-minsidebar .rex-main-frame > :has(> #rex-js-main-sidebar) { display: flex; gap: 15px; align-items: stretch; }
+    body.bet-minsidebar #rex-js-main-content { flex: 1 1 0; width: auto; min-width: 0; }
+    body.bet-minsidebar #rex-js-main-sidebar { position: relative; flex: 0 0 28px; width: auto; min-width: 0; overflow: hidden; }
+    body.bet-minsidebar #rex-js-main-sidebar > * { min-width: 300px; opacity: 0; visibility: hidden; }
+    body.bet-minsidebar #rex-js-main-sidebar::before, body.bet-minsidebar #rex-js-main-sidebar::after { content: ""; position: absolute; cursor: pointer; }
+    body.bet-minsidebar #rex-js-main-sidebar::before { inset: 0 auto 0 0; width: 28px; border-radius: 4px; background: var(--rex-color-surface-strong); border: 1px solid var(--rex-color-border-strong); }
+    body.bet-minsidebar #rex-js-main-sidebar::after { inset: 8px auto 8px 10px; width: 8px; background: radial-gradient(circle, var(--rex-color-text-muted) 1px, transparent 1.3px) 0 0 / 4px 4px; }
+    body.bet-minsidebar #rex-js-main-sidebar:hover, body.bet-minsidebar #rex-js-main-sidebar:focus-within { flex-basis: 33%; }
+    body.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within) > * { opacity: 1; visibility: visible; }
+    body.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within)::before, body.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within)::after { opacity: 0; pointer-events: none; }
+    body.bet-ready.bet-minsidebar #rex-js-main-sidebar { transition: flex-basis .5s ease; }
+    body.bet-ready.bet-minsidebar #rex-js-main-sidebar > * { transition: opacity .3s ease, visibility 0s .3s; }
+    body.bet-ready.bet-minsidebar #rex-js-main-sidebar::before, body.bet-ready.bet-minsidebar #rex-js-main-sidebar::after { transition: opacity .3s ease; }
+    /* die Verzögerung gilt nur beim Öffnen */
+    body.bet-ready.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within) { transition-delay: .5s; }
+    body.bet-ready.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within) > * { transition: opacity .3s ease .7s, visibility 0s .5s; }
+    body.bet-ready.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within)::before, body.bet-ready.bet-minsidebar #rex-js-main-sidebar:is(:hover, :focus-within)::after { transition-delay: .5s; }
+}
+
+/* Kopf- und Fußzeile richtet der Core nach der breiten Navigation aus; sie müssen der schmalen Navigation
+   und dem Strukturbaum folgen (die Fußzeile liegt am Seitenende über der Fläche des Baums) */
+@media (min-width: 992px) {
+    body.bet-minnav { --bet-nav: var(--rex-sidebar-width); }
+    body.bet-minnav:not(.bet-pinned) { --bet-nav: 55px; }
+    body.bet-minnav:not(.bet-pinned):has(.rex-sidebar:is(:hover, :focus-within)) { --bet-nav: var(--rex-sidebar-width); }
+    body:has(.rex-sidebar) .rex-topbar { left: var(--bet-nav, var(--rex-sidebar-width)); }
+    body:has(.rex-sidebar) .rex-footer { margin-left: calc(var(--bet-nav, var(--rex-sidebar-width)) + var(--bet-tree-left, 0px)); margin-right: var(--bet-tree-right, 0px); }
+    body:has(.bet-tree-left) { --bet-tree-left: 280px; }
+    body:has(.bet-tree-right) { --bet-tree-right: 280px; }
+    body:has(.bet-tree-left.bet-closed) { --bet-tree-left: 55px; }
+    body:has(.bet-tree-right.bet-closed) { --bet-tree-right: 55px; }
+}
+@media (min-width: 992px) and (max-width: 1399px) {
+    body:has(.bet-tree-left:not(.bet-closed)) { --bet-tree-left: 220px; }
+    body:has(.bet-tree-right:not(.bet-closed)) { --bet-tree-right: 220px; }
+}

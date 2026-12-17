@@ -1,0 +1,17 @@
+# Changelog
+
+## 2.0.0-beta.2
+
+- Sicherheit: Die Zeitsteuerung eines Blocks der Live-Version verlangt bei aktiver Arbeitsversion das Recht `version[live_version]`.
+- Das Speichern ist gesperrt, solange die Zeitsteuerung abgeschaltet ist.
+
+## 2.0.0-beta.1
+
+Erste Beta für REDAXO 6, Portierung der REDAXO-5-Version. Fasst die Teststände 2.0.0 bis 2.0.5 zusammen.
+
+- Strukturbaum mit Wunderbaum statt jsTree: Suche, Kontextmenü mit Symbolen, Symbole je Artikeltyp, Ast-Linien.
+- Schmale Navigation und Sidebar, einklappbare Menüblöcke, „Nach oben“.
+- Medienpool-Sortierung und Zeitsteuerung für Blöcke, Datenbankspalte und Einstellungen wie unter REDAXO 5.
+- „Informationen“ als Reiter im Bereich „System“.
+- Einstellungen zweispaltig mit Schaltern; andere Addons können eigene Reiter einsetzen.
+- Entfallen: „Link zum Frontend“, Zuschnitt-Vorgaben, eigenes Darkmode-CSS, Community-Navigation, „Navigation fixieren“ (in REDAXO 6 eingebaut).

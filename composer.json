@@ -1,0 +1,25 @@
+{
+    "name": "icemanfx/be_tools",
+    "version": "2.0.0-beta.2",
+    "type": "redaxo-addon",
+    "description": "Backend-Tools für REDAXO 6: Strukturbaum mit Suche, Zeitsteuerung für Blöcke, Anpassungen der Navigation",
+    "keywords": ["redaxo", "redaxo-addon", "backend"],
+    "license": "MIT",
+
+    "require": {
+        "php": "^8.5",
+        "redaxo/core": "^6.0@dev"
+    },
+
+    "autoload": {
+        "psr-4": {
+            "IcemanFx\\BeTools\\": "src/"
+        }
+    },
+
+    "extra": {
+        "redaxo": {
+            "addon-class": "IcemanFx\\BeTools\\BeToolsAddon"
+        }
+    }
+}
