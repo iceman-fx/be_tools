@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0-beta.4
+
+- Neu (abschaltbar, Standard aus): Reiter mit Vorschau der Website in Gerätegrößen, als Ersatz für mf_responsive_preview. Er zeigt die gewählte Version des Artikels (Arbeits- oder Liveversion).
+
 ## 2.0.0-beta.3
 
 - Neu (abschaltbar, Standard aus): Artikel-Metadaten in einem eigenen Reiter, wie in structure_tweaks.

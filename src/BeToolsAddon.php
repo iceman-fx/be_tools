@@ -66,6 +66,10 @@ final class BeToolsAddon extends Addon
             MetaTab::register($this->getPath('pages/content.metainfo.php'));
         }
 
+        if ($settings->bool('be_preview')) {
+            PreviewTab::register($this->getPath('pages/content.preview.php'));
+        }
+
         // wie unter REDAXO 5 ein Reiter im Bereich "System", nur für Administratoren
         if ($settings->bool('be_sysinfo') && Core::requireUser()->admin) {
             Extension::register('PAGES_PREPARED', function (ExtensionPoint $ep): void {
@@ -118,6 +122,10 @@ final class BeToolsAddon extends Addon
 
         Asset::addCssFile($this->getAssetsUrl('be_tools.css'));
         Asset::addJsFile($this->getAssetsUrl('be_tools.js'));
+
+        if ('content' === $page && $settings->bool('be_preview')) {
+            Asset::addJsFile($this->getAssetsUrl('preview.js'));
+        }
 
         $tree = null;
         $position = $settings->choice('be_tree');

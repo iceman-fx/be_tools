@@ -1,8 +1,8 @@
 {
     "name": "icemanfx/be_tools",
-    "version": "2.0.0-beta.3",
+    "version": "2.0.0-beta.4",
     "type": "redaxo-addon",
-    "description": "Backend-Tools für REDAXO 6: Strukturbaum mit Suche, Zeitsteuerung für Blöcke, Anpassungen der Navigation",
+    "description": "Backend-Tools für REDAXO 6: Strukturbaum mit Suche, Zeitsteuerung für Blöcke, Metadaten-Reiter, Vorschau in Gerätegrößen, Anpassungen der Navigation",
     "keywords": ["redaxo", "redaxo-addon", "backend"],
     "license": "MIT",
 

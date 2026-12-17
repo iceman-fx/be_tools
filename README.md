@@ -1,7 +1,7 @@
 # Backend-Tools für REDAXO 6
 
 Strukturbaum mit Suche und Kontextmenü, Zeitsteuerung für Blöcke, Anpassungen der Navigation, Sortierung im
-Medienpool, Artikel-Metadaten in einem eigenen Reiter und Informationen zum System. Jede Funktion ist einzeln schaltbar.
+Medienpool, Artikel-Metadaten in einem eigenen Reiter, Vorschau in Gerätegrößen und Informationen zum System. Jede Funktion ist einzeln schaltbar.
 
 Einstellungen (`be_tools` / `config`), Rechte und die Spalte `rex_article_slice.bet_slicetimer` sind dieselben wie unter
 REDAXO 5.
