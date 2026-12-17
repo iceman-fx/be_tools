@@ -1,6 +1,6 @@
 {
     "name": "icemanfx/be_tools",
-    "description": "Backend-Tools für REDAXO. Dieser Branch ist die REDAXO-5-Version, die REDAXO-6-Version liegt auf main.",
+    "description": "Backend-Tools für REDAXO: Strukturbaum mit Suche, Zeitsteuerung für Blöcke, Metadaten-Reiter und Vorschau in Gerätegrößen (REDAXO 6, Branch main). Dieser Branch ist die REDAXO-5-Version.",
     "license": "MIT",
     "type": "redaxo-addon"
 }
