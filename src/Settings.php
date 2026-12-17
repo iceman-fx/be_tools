@@ -11,7 +11,7 @@ final class Settings
     public const array SWITCHES = [
         'be_gototop', 'be_minnav', 'be_minsidebar', 'be_collapse_addons', 'be_collapse_yformmanager',
         'be_tree_menu', 'be_tree_shortnames', 'be_tree_showid', 'be_tree_onlystructure', 'be_tree_activemode', 'be_tree_persist',
-        'be_tree_search', 'be_fixtree', 'be_mediapool_usesort', 'be_slicetimer', 'be_slicetimer_workversion', 'be_sysinfo',
+        'be_tree_search', 'be_fixtree', 'be_metatab', 'be_mediapool_usesort', 'be_slicetimer', 'be_slicetimer_workversion', 'be_sysinfo',
     ];
 
     public const array CHOICES = [

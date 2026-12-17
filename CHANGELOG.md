@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0-beta.3
+
+- Neu (abschaltbar, Standard aus): Artikel-Metadaten in einem eigenen Reiter, wie in structure_tweaks.
+
 ## 2.0.0-beta.2
 
 - Sicherheit: Die Zeitsteuerung eines Blocks der Live-Version verlangt bei aktiver Arbeitsversion das Recht `version[live_version]`.

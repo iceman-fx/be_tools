@@ -62,7 +62,8 @@ echo '<form class="bet-settings" method="post" action="' . escape(Url::currentBa
         . $toggle('be_minsidebar', 'Sidebar minimieren', 'rechte Spalte im Editiermodus, öffnet beim Überfahren')
         . $toggle('be_collapse_addons', 'AddOns einklappen', 'Menüblock „AddOns“ aufklappbar')
         . $toggle('be_collapse_yformmanager', 'Tabellen einklappen', 'Menüblock der YForm-Tabellen aufklappbar')
-        . $toggle('be_gototop', 'Nach oben', 'Schaltfläche beim Scrollen'))
+        . $toggle('be_gototop', 'Nach oben', 'Schaltfläche beim Scrollen')
+        . $toggle('be_metatab', 'Metadaten-Reiter', 'Artikel-Metadaten in eigenem Reiter statt in der rechten Spalte'))
     . $panel('Zeitsteuerung für Blöcke',
         $toggle('be_slicetimer', 'Aktiv', 'Blöcke zeitgesteuert ausgeben')
         . $toggle('be_slicetimer_workversion', 'Arbeitsversion', 'in der Vorschau alle Blöcke zeigen')

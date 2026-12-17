@@ -62,6 +62,10 @@ final class BeToolsAddon extends Addon
             Extension::register(SlicePreview::class, static fn (SlicePreview $ep): string => SliceUi::panel($ep->slice, $settings) . $ep->subject);
         }
 
+        if ($settings->bool('be_metatab')) {
+            MetaTab::register($this->getPath('pages/content.metainfo.php'));
+        }
+
         // wie unter REDAXO 5 ein Reiter im Bereich "System", nur für Administratoren
         if ($settings->bool('be_sysinfo') && Core::requireUser()->admin) {
             Extension::register('PAGES_PREPARED', function (ExtensionPoint $ep): void {
