@@ -114,14 +114,6 @@ a1510_bas_tree_persist_info = Cache open structures
 a1510_bas_tree_panel = Enable display panel
 a1510_bas_tree_panel_info = Enable panel to show/hide the structure tree
 
-a1510_bas_crop = Enable image editing
-a1510_bas_crop_info = Enable image editing in media pool
-a1510_bas_crop_pre1 = Preset crop #1
-a1510_bas_crop_pre2 = Preset crop #2
-a1510_bas_crop_pre3 = Preset crop #3
-a1510_bas_crop_pre4 = Preset crop #4
-a1510_bas_crop_pre5 = Preset crop #5
-a1510_bas_crop_presetformat = Format: 150x100
 
 
 # Other Presets

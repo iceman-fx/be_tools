@@ -89,7 +89,7 @@ if (rex::isBackend() && rex::getUser()):
             global $a1510_mypage;
             $config = rex_addon::get($a1510_mypage)->getConfig('config');
             
-            $sort = explode('|', @$config['be_mediapool_sort']);
+            $sort = explode('|', be_tools::sanitizeConfig($config)['be_mediapool_sort']);	//nur erlaubte Werte gelangen in die Abfrage
                 $sort_f = strtolower(@$sort[0]);	//Sortierfeld
                 $sort_c = strtoupper(@$sort[1]);	//Sortierrichtung asc|desc
             
@@ -159,11 +159,6 @@ if (rex::isBackend() && rex::getUser()):
 		if ($isAdmin || rex::getUser()->hasPerm($mypage.'[slicetimer]')):
 			//Settingbutton einbinden
 			rex_extension::register('STRUCTURE_CONTENT_SLICE_MENU', ['be_tools_slicetimer', 'addButton'], rex_extension::LATE);
-
-			//Settinform speichern
-			if (rex_post('bet_stform_save') == 1 && rex_post('bet_stform_sid') > 0):
-				be_tools_slicetimer::saveSettings(rex_post('bet_stform_sid'));
-			endif;
 
 		endif;
 	endif;

@@ -28,7 +28,7 @@ $config = $this->getConfig('config');
 
 
 //Seitentitel ausgeben
-echo ($subpage != 'cropper') ? rex_view::title($this->i18n('a1510_title').'<span class="addonversion">'.$this->getProperty('version').'</span>') : '';
+echo rex_view::title($this->i18n('a1510_title').'<span class="addonversion">'.$this->getProperty('version').'</span>');
 
 
 //globales Inline-CSS + Javascript

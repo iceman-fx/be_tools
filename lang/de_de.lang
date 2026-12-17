@@ -114,14 +114,6 @@ a1510_bas_tree_persist_info = geöffnete Strukturen zwischenspeichern
 a1510_bas_tree_panel = Anzeigepanel aktivieren
 a1510_bas_tree_panel_info = Panel zum Ein-/Ausblenden des Strukturbaumes aktivieren
 
-a1510_bas_crop = Bildbearbeitung aktivieren
-a1510_bas_crop_info = Bildbearbeitung im Medienpool aktivieren
-a1510_bas_crop_pre1 = Vorgabe Bildausschnitt #1
-a1510_bas_crop_pre2 = Vorgabe Bildausschnitt #2
-a1510_bas_crop_pre3 = Vorgabe Bildausschnitt #3
-a1510_bas_crop_pre4 = Vorgabe Bildausschnitt #4
-a1510_bas_crop_pre5 = Vorgabe Bildausschnitt #5
-a1510_bas_crop_presetformat = Format: 150x100
 
 
 # Sonstige Vorgaben

@@ -1,6 +1,14 @@
 # Backend-Tools
 
 ## Changelog
+<b>Version 1.9.4</b>
+- Sicherheit: Namen im Strukturbaum werden maskiert
+- Sicherheit: Zeitsteuerung speichert nur mit CSRF-Token, Recht und Zugriff auf den Block
+- Sicherheit: Einstellungen mit CSRF-Token, nur erlaubte Werte
+- Sicherheit: Medienpool-Sortierung nur mit erlaubten Werten in der Abfrage
+- Fehler behoben: Kürzen von Namen mit Umlauten, Status-Erkennung im Baum, mehrere structure_tweaks je Kategorie, Zeitsteuerung bei ?rex_version=1
+- Ungenutzte Reste des Bildzuschnitts entfernt
+
 <b>Version 1.9.3</b>
 - Codeoptimierungen
 - Optimierung des Buttons für Zeitsteuerung

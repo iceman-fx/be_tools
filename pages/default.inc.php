@@ -8,9 +8,13 @@
 
 //Variablen deklarieren
 $form_error = 0;
+$csrf = rex_csrf_token::factory('be_tools');
 
 //Formular dieser Seite verarbeiten
-if ($func == "save" && isset($_POST['submit'])):
+if ($func == "save" && isset($_POST['submit']) && !$csrf->isValid()):
+	echo rex_view::error(rex_i18n::msg('csrf_token_invalid'));
+
+elseif ($func == "save" && isset($_POST['submit'])):
 	//Konfig speichern
 	$newCfg = $this->getConfig('config');												//alte Config laden
 	$lastSlicetimer = @$newCfg['be_slicetimer'];										//gespeicherten Stand von be_slicetimer holen
@@ -39,15 +43,9 @@ if ($func == "save" && isset($_POST['submit'])):
         'be_slicetimer'  			=> rex_post('be_slicetimer'),
         'be_slicetimer_workversion' => rex_post('be_slicetimer_workversion'),
 		'be_slicetimer_infoblock' 	=> rex_post('be_slicetimer_infoblock'),
-		
-		'be_crop'				=> rex_post('be_crop'),
-		'be_crop_pre1'			=> rex_post('be_crop_pre1'),
-		'be_crop_pre2'			=> rex_post('be_crop_pre2'),
-		'be_crop_pre3'			=> rex_post('be_crop_pre3'),
-		'be_crop_pre4'			=> rex_post('be_crop_pre4'),
-		'be_crop_pre5'			=> rex_post('be_crop_pre5'),
 	]);
 
+	$newCfg = be_tools::sanitizeConfig($newCfg);
 	$res = $this->setConfig('config', $newCfg);											//Config speichern (ersetzt komplett die alte Config)
 
 
@@ -56,7 +54,6 @@ if ($func == "save" && isset($_POST['submit'])):
 	
 	//reload Konfig
 	$config = $this->getConfig('config');
-		$config = aFM_maskArray($config);
 		
 	//Cache leeren, wenn slicetimer an/aus geschalten wird
 	if ($res && rex_post('be_slicetimer') != $lastSlicetimer):			// && rex_post('be_slicetimer') != 'checked'
@@ -65,6 +62,9 @@ if ($func == "save" && isset($_POST['submit'])):
 	endif;
 		
 endif;
+
+//auch früher gespeicherte Werte nicht ungeprüft ausgeben
+$config = be_tools::sanitizeConfig($config);
 ?>
 
 
@@ -73,6 +73,7 @@ endif;
 <form action="index.php?page=<?php echo $page; ?>" method="post" enctype="multipart/form-data">
 <input type="hidden" name="subpage" value="<?php echo $subpage; ?>" />
 <input type="hidden" name="func" value="save" />
+<?php echo $csrf->getHiddenField(); ?>
 
 <section class="rex-page-section">
     <div class="panel panel-edit">
@@ -381,77 +382,7 @@ endif;
 			</div>
 
             
-<!--
-            <dl class="rex-form-group form-group"><dt></dt></dl>
-
-
-			<legend><?php echo $this->i18n('a1510_subheader_bas3'); ?> &nbsp; (<a href="javascript:;" onclick="jQuery('#options2').toggle();"><?php echo $this->i18n('a1510_showbox'); ?></a>)</legend>
- 			<div class="hiddencontent" id="options2">
-                 
-                <dl class="rex-form-group form-group">
-                    <dt><label for=""><?php echo $this->i18n('a1510_bas_crop'); ?></label></dt>
-                    <dd>
-                        <div class="checkbox toggle">
-                        <label for="be_crop">
-                            <input name="be_crop" type="checkbox" id="be_crop" value="checked" <?php echo $config['be_crop']; ?> /> <?php echo $this->i18n('a1510_yes').', '.$this->i18n('a1510_bas_crop_info'); ?>
-                        </label>
-                        </div>
-                    </dd>
-                </dl>
-                
-                
-                <dl class="rex-form-group form-group"><dt></dt></dl>
-                
-            
-                <dl class="rex-form-group form-group">
-                    <dt><label for="be_crop_pre1"><?php echo $this->i18n('a1510_bas_crop_pre1'); ?></label></dt>
-                    <dd>
-                    	<input type="text" size="25" name="be_crop_pre1" id="be_crop_pre1" value="<?php echo $config['be_crop_pre1']; ?>" maxlength="9" class="form-control" />
-                        <span class="infoblock"><?php echo $this->i18n('a1510_bas_crop_presetformat'); ?></span>
-                    </dd>
-                </dl>
-                
-            
-                <dl class="rex-form-group form-group">
-                    <dt><label for="be_crop_pre2"><?php echo $this->i18n('a1510_bas_crop_pre2'); ?></label></dt>
-                    <dd>
-                    	<input type="text" size="25" name="be_crop_pre2" id="be_crop_pre2" value="<?php echo $config['be_crop_pre2']; ?>" maxlength="9" class="form-control" />
-                        <span class="infoblock"><?php echo $this->i18n('a1510_bas_crop_presetformat'); ?></span>
-                    </dd>
-                </dl>
-                
-            
-                <dl class="rex-form-group form-group">
-                    <dt><label for="be_crop_pre3"><?php echo $this->i18n('a1510_bas_crop_pre3'); ?></label></dt>
-                    <dd>
-                    	<input type="text" size="25" name="be_crop_pre3" id="be_crop_pre3" value="<?php echo $config['be_crop_pre3']; ?>" maxlength="9" class="form-control" />
-                        <span class="infoblock"><?php echo $this->i18n('a1510_bas_crop_presetformat'); ?></span>
-                    </dd>
-                </dl>
-                
-            
-                <dl class="rex-form-group form-group">
-                    <dt><label for="be_crop_pre4"><?php echo $this->i18n('a1510_bas_crop_pre4'); ?></label></dt>
-                    <dd>
-                    	<input type="text" size="25" name="be_crop_pre4" id="be_crop_pre4" value="<?php echo $config['be_crop_pre4']; ?>" maxlength="9" class="form-control" />
-                        <span class="infoblock"><?php echo $this->i18n('a1510_bas_crop_presetformat'); ?></span>
-                    </dd>
-                </dl>
-                
-            
-                <dl class="rex-form-group form-group">
-                    <dt><label for="be_crop_pre5"><?php echo $this->i18n('a1510_bas_crop_pre5'); ?></label></dt>
-                    <dd>
-                    	<input type="text" size="25" name="be_crop_pre5" id="be_crop_pre5" value="<?php echo $config['be_crop_pre5']; ?>" maxlength="9" class="form-control" />
-                        <span class="infoblock"><?php echo $this->i18n('a1510_bas_crop_presetformat'); ?></span>
-                    </dd>
-                </dl>
-
-			</div>
--->           
-             
-
-            <script type="text/javascript">jQuery('.hiddencontent').hide();</script>
+<script type="text/javascript">jQuery('.hiddencontent').hide();</script>
                     
             
         </div>

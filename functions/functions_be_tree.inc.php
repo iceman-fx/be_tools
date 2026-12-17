@@ -131,7 +131,7 @@ function a1510_showTree($ep)
 				rtFunc = rtQuery.get("function");																	//Param function
 					rtFunc = (rtFunc == "add_cat" || rtFunc == "add_art" ? true : false);									//add_art || add_cat
 				rtStatus = rtQuery.get("rex-api-call");																//Param für Status-Änderung
-					rtStatus = (rtStatus == "category_status" || rtFunc == "article_status" ? true : false);				//category_status || article_status
+					rtStatus = (rtStatus == "category_status" || rtStatus == "article_status" ? true : false);				//category_status || article_status
 			rtUpdated = (rtFunc ? false : rtUpdated);																//ist Update erfolgt
 
 			/*
@@ -406,7 +406,7 @@ function a1510_getRexTree($lev = 0)
 			
 			$name = a1510_getName($oname, $oid);
 			$state = ($cat->isOnline()) ? "" : " - offline";
-			$title = str_replace('"', "&quot;", a1510_getName($oname, $oid, true)).' (ID: '.$oid.$state.')';
+			$title = a1510_getName($oname, $oid, true).' (ID: '.$oid.$state.')';
 			$link = '<a href="index.php?page=structure&amp;category_id='.$oid.'&amp;clang='.$cid.'">'.$name.'</a>';
 			
 			
@@ -433,8 +433,9 @@ function a1510_getRexTree($lev = 0)
 					//$css .= ($tweak['type'] == 'hide_categories' || ($tweak['type'] == 'hide_categories_non_admin' && !$isAdmin)) ? ' structure-tweaks-category is-hidden' : '';
 					if ($tweak['type'] == 'hide_categories' || ($tweak['type'] == 'hide_categories_non_admin' && !$isAdmin)) { continue 2; }
 					
-					$hide_status 	= ($tweak['type'] == 'hide_cat_functions' || ($tweak['type'] == 'hide_cat_functions_non_admin' && !$isAdmin)) ? 			true : false;
-					$hide_func 		= ($tweak['type'] == 'hide_cat_functions_all' || ($tweak['type'] == 'hide_cat_functions_all_non_admin' && !$isAdmin)) ? 	true : false;
+					//mehrere Einträge je Kategorie: keiner darf einen früheren aufheben
+					if ($tweak['type'] == 'hide_cat_functions' || ($tweak['type'] == 'hide_cat_functions_non_admin' && !$isAdmin)) 			{ $hide_status = true; }
+					if ($tweak['type'] == 'hide_cat_functions_all' || ($tweak['type'] == 'hide_cat_functions_all_non_admin' && !$isAdmin)) 	{ $hide_func = true; }
 				endforeach;
 			endif;			
 			
@@ -479,7 +480,7 @@ function a1510_getRexTree($lev = 0)
 	
 			$name = a1510_getName($oname, $oid);
 			$state = ($art->isOnline()) ? "" : " - offline";
-			$title = str_replace('"', "&quot;", a1510_getName($oname, $oid, true)).' (ID: '.$oid.$state.')';
+			$title = a1510_getName($oname, $oid, true).' (ID: '.$oid.$state.')';
 			$link = '<a href="index.php?page=content/edit&amp;article_id='.$oid.'&amp;mode=edit&amp;clang='.$cid.'&amp;category_id='.$art->getCategoryId().'">'.$name.'</a>';
 			
 			
@@ -528,18 +529,23 @@ function a1510_getName($str, $id, $isTitle = false)
 	//Vorgaben einlesen
 	$config = rex_addon::get($a1510_mypage)->getConfig('config');			//Addon-Konfig einladen
 
-	//Namen des Eintrages holen
+	//Namen des Eintrages holen (Namen stammen von Redakteuren: immer maskieren, erst nach dem Kürzen)
 	$str = trim($str);
-	$name = $str;
-		$name = (empty($name) && !$isTitle) ? '<span class="emptyname_art">'.rex_i18n::msg('a1510_tree_emptyname').'</span>' : $name;
-			$name = (empty($name) && $isTitle) ? rex_i18n::msg('a1510_tree_emptyname') : $name;
-		$name = ($config['be_tree_shortnames'] == 'checked' && strlen($name) > $maxchars && !$isTitle) ? substr($name, 0,$maxchars)."..." : $name;
-		
-		if ($config['be_tree_showid'] == 'checked' && !$isTitle):
-			$maxchars = $maxchars-5;
-			$name = ($config['be_tree_shortnames'] == 'checked' && strlen($str) > $maxchars) ? substr($str, 0,$maxchars)."..." : $name;
-			$name .= ' <span class="rtid">['.intval($id).']</span>';
-		endif;
+	$isEmpty = ($str === '');
+	$short = ($config['be_tree_shortnames'] == 'checked' && !$isTitle);
+	$showid = ($config['be_tree_showid'] == 'checked' && !$isTitle);
+		$maxchars = ($showid) ? $maxchars-5 : $maxchars;
+	
+	if ($isEmpty):
+		$name = rex_escape(rex_i18n::msg('a1510_tree_emptyname'));
+		$name = ($isTitle) ? $name : '<span class="emptyname_art">'.$name.'</span>';
+	else:
+		$name = ($short && mb_strlen($str) > $maxchars) ? rex_escape(mb_substr($str, 0, $maxchars))."..." : rex_escape($str);
+	endif;
+	
+	if ($showid):
+		$name .= ' <span class="rtid">['.intval($id).']</span>';
+	endif;
 	$str = $name;
 
 	return $str;

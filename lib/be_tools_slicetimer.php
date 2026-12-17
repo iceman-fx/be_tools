@@ -49,7 +49,7 @@ class be_tools_slicetimer
 		
 		if (!rex::isBackend()):
 			//Frontend > Ausgabe blocken/zulassen
-			if (isset($_GET['rex_version']) && $_GET['rex_version'] == 1):
+			if (isset($_GET['rex_version']) && $_GET['rex_version'] == 1 && rex_plugin::get('structure', 'version')->isAvailable() && rex_backend_login::hasSession()):
 				//Vorschau-Version
 				if (be_tools::getConfig('be_slicetimer') == 'checked' && be_tools::getConfig('be_slicetimer_workversion') != 'checked'):
 					if (!$isVisible): return false; endif;
@@ -89,6 +89,28 @@ class be_tools_slicetimer
 		endif;
 		
 		return $val;
+	}
+	
+
+	//Darf der angemeldete Benutzer diesen Block zeitsteuern? Liefert dann die Artikel-ID, sonst 0
+	public static function allowedArticle($sid = 0)
+	{	
+		$user = rex::getUser();
+		if (!$user || !($user->isAdmin() || $user->hasPerm(self::$mypage.'[admin]') || $user->hasPerm(self::$mypage.'[slicetimer]'))):
+			return 0;
+		endif;
+		
+		$db = rex_sql::factory();
+		$db->setQuery("SELECT article_id, clang_id, module_id FROM ".rex::getTable('article_slice')." WHERE id = ?", [intval($sid)]);
+		if ($db->getRows() != 1) { return 0; }
+		
+		$article = rex_article::get($db->getValue('article_id'), $db->getValue('clang_id'));
+		$allowed = $article
+			&& $user->getComplexPerm('modules')->hasPerm($db->getValue('module_id'))
+			&& $user->getComplexPerm('clang')->hasPerm($db->getValue('clang_id'))
+			&& $user->getComplexPerm('structure')->hasCategoryPerm($article->getCategoryId());
+		
+		return $allowed ? intval($db->getValue('article_id')) : 0;
 	}
 	
 
@@ -177,6 +199,7 @@ class be_tools_slicetimer
 						$form .= '<form method="post" class="bet-slicetimer-form">';
 							$form .= '<input type="hidden" name="bet_sform_aid" value="'.$aid.'">';
 							$form .= '<input type="hidden" name="bet_sform_sid" value="'.$sid.'">';
+							$form .= '<input type="hidden" name="_csrf_token" value="'.rex_api_bet_slicetimer_save::getUrlParams()['_csrf_token'].'">';
 							
 							$form .= '<div class="bet_sform_dates">';						
 								$form .= '<span>'.$lang->i18n('a1510_bas_slicetimer_visibility').' '.$lang->i18n('a1510_bas_slicetimer_visibility_from').'</span>';							

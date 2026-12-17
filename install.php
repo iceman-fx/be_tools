@@ -33,13 +33,7 @@ if (!$this->hasConfig()):
         'be_slicetimer'  		=> '',
         'be_slicetimer_workversion' => '',
 		'be_slicetimer_infoblock' 	=> '',
-		
-		'be_crop'				=> 'checked',
-		'be_crop_pre1'			=> '50x33',
-		'be_crop_pre2'			=> '100x67',
-		'be_crop_pre3'			=> '150x100',
-		'be_crop_pre4'			=> '250x167',
-		'be_crop_pre5'			=> '500x333',
+
 	]);
 endif;
 
