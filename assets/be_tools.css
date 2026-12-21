@@ -36,13 +36,13 @@
 .bet-tree-box .wb-row { cursor: pointer; }
 /* ohne Zeilenrahmen: er schnitt die Linien ab und ließ zwischen den Zeilen Lücken */
 .bet-tree .bet-tree-box.wunderbaum .wb-row { border: 0 !important; outline: 0 !important; }
-.bet-tree .bet-tree-box.wunderbaum .wb-row .wb-node { height: 22px !important; }
-/* die Bibliothek gibt den Zellen eine feste Höhe von 20px, zwischen den Linien blieben sonst 2px frei */
-.bet-tree .bet-tree-box.wunderbaum .wb-node > i.wb-indent { height: 22px !important; }
+.bet-tree .bet-tree-box.wunderbaum .wb-row .wb-node { height: 28px !important; }
+/* die Bibliothek gibt den Zellen eine feste Höhe von 20px, zwischen den Linien blieben sonst 2px frei; 28px = luftig und über der Mindestgröße von 24px für Klickziele */
+.bet-tree .bet-tree-box.wunderbaum .wb-node > i.wb-indent { height: 28px !important; }
 .bet-tree-box .wb-row .wb-node { box-sizing: border-box; padding-right: 14px; display: flex; align-items: center; }
 .bet-tree-box .wb-node > i { flex: none; }
 .bet-tree-box .wb-node > i.wb-icon { width: 18px; margin-right: 5px; text-align: center; color: var(--rex-color-link); }
-.bet-tree-box .wb-row.bet-offline .wb-node > i.wb-icon { color: var(--rex-color-text-muted); opacity: .7; }
+.bet-tree-box .wb-node > .bet-off { flex: none; margin-left: 6px; font-size: 12px; }
 .bet-tree-box .wb-node > i.wb-expander { color: var(--rex-color-text-muted); font-size: 11px; }
 .bet-tree-box .wb-node > i.wb-indent { position: relative; align-self: stretch; }
 /* Dreiecke mittig über der senkrechten Linie; die Linien füllen die ganze Zeilenhöhe */
@@ -62,8 +62,6 @@
 .bet-tree-box.wunderbaum .wb-row.wb-active { background: var(--rex-color-accent-subtle); box-shadow: inset 3px 0 0 var(--rex-color-accent); }
 .bet-tree-box.wunderbaum .wb-row.wb-active .wb-icon { color: var(--rex-color-accent); }
 .bet-tree .bet-tree-box.wunderbaum:focus-within .wb-row.wb-focus { background: var(--rex-color-accent-subtle); box-shadow: inset 3px 0 0 var(--rex-color-focus); }
-.bet-tree-box .wb-row.bet-offline .wb-title { opacity: .55; font-style: italic; }
-.bet-tree-box .wb-row.bet-start .wb-title { font-weight: 600; }
 .bet-tree-box.bet-short .wb-title { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; }
 /* die Bibliothek gibt dem Titel die volle Breite, die ID stünde sonst außerhalb */
 .bet-tree-box .wb-row .wb-node .wb-title { width: auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

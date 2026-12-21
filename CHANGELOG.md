@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-beta.6
+
+- Strukturbaum: Startartikel nicht mehr fett, Offline-Artikel nicht mehr kursiv und blass, stattdessen ein Symbol mit Text für Screenreader (nicht nur über Farbe erkennbar).
+- Strukturbaum: höhere Zeilen (28 statt 22 Pixel).
+- Strukturbaum: nach dem Schließen des Kontextmenüs mit Esc bleibt der Fokus im Baum.
+
 ## 2.0.0-beta.5
 
 - Angepasst an die neue Versionsverwaltung von REDAXO 6 (Arbeitsversion wird veröffentlicht): Die Vorschau brach den Editor mit einem Fehler ab.

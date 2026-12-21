@@ -123,6 +123,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         element: box,
         source,
         debugLevel: 1,
+        rowHeightPx: 28,
         iconMap: { expanderExpanded: 'fa-solid fa-chevron-down', expanderCollapsed: 'fa-solid fa-chevron-right', expanderLazy: 'fa-solid fa-chevron-right' },
         filter: { mode: 'hide', autoExpand: true, highlight: true },
         expand: () => {
@@ -138,6 +139,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             row.classList.toggle('bet-offline', !d.online);
             row.classList.toggle('bet-start', !!d.start);
             row.title = d.root ? e.node.title : e.node.title + ' (ID ' + d.id + (d.online ? '' : ', offline') + ')';
+            // offline nicht nur über Farbe: eigenes Zeichen, für Screenreader mit Text
+            let off = e.nodeElem.querySelector('.bet-off');
+            if (!d.online && !off) {
+                off = element('span', 'bet-off');
+                off.innerHTML = '<i class="rex-icon fa-solid fa-eye-slash" aria-hidden="true"></i><span class="rex-u-visually-hidden"> (offline)</span>';
+                e.nodeElem.querySelector('.wb-title')?.after(off);
+            } else if (d.online && off) {
+                off.remove();
+            }
             if (cfg.showId && !d.root) {
                 let id = e.nodeElem.querySelector('.bet-id');
                 if (!id) { id = element('span', 'bet-id'); e.nodeElem.append(id); }
@@ -251,6 +261,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (step) { e.preventDefault(); items[(items.indexOf(document.activeElement) + step + items.length) % items.length].focus(); }
     });
     document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target)) hide(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        // mit der Tastatur geöffnet: der Fokus kehrt in den Baum zurück, statt auf der Seite verloren zu gehen
+        const inMenu = !menu.hidden && menu.contains(document.activeElement);
+        hide();
+        if (inMenu) box.focus();
+    });
     addEventListener('scroll', hide, { passive: true });
 });
