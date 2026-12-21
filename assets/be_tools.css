@@ -171,3 +171,6 @@ html.bet-preview-open, html.bet-preview-open body { overflow: hidden; }
 .bet-preview-frame { display: block; border: 0; transform-origin: 0 0; background: #fff; }
 .bet-preview-handle { position: absolute; right: -14px; bottom: -14px; width: 16px; height: 16px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; cursor: nwse-resize; touch-action: none; }
 .bet-dragging .bet-preview-frame { pointer-events: none; }
+
+/* Abstand zwischen zwei Gruppen innerhalb einer Box */
+.bet-row.bet-group { margin-top: 1.5em; }

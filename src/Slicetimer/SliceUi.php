@@ -14,10 +14,10 @@ use function Redaxo\Core\View\escape;
 /** Hinweis und Formular der Zeitsteuerung im Editiermodus; die Schaltfläche dazu setzt assets/be_tools.js. */
 final class SliceUi
 {
-    /** Wie im Core: bei aktiver Arbeitsversion braucht die Live-Version das Recht `version[live_version]`. */
+    /** Wie im Core: bei aktiver Arbeitsversion wird die Live-Version nicht direkt geändert, nur veröffentlicht. */
     public static function mayEdit(User $user, string $moduleKey, int $revision): bool
     {
-        if (ArticleRevision::LIVE === $revision && Core::getConfig('article_work_version', false) && !$user->hasPerm('version[live_version]')) {
+        if (ArticleRevision::LIVE === $revision && Core::getConfig('article_work_version', false)) {
             return false;
         }
 

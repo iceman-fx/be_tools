@@ -23,7 +23,7 @@ if (Request::post('save', 'bool')) {
     }
 }
 
-$toggle = static fn (string $key, string $label, string $text): string => '<label class="bet-row"><span>' . escape($label) . '</span>'
+$toggle = static fn (string $key, string $label, string $text, string $class = ''): string => '<label class="bet-row' . $class . '"><span>' . escape($label) . '</span>'
     . '<span class="bet-toggle"><input type="checkbox" name="cfg[' . $key . ']" value="checked"' . ($settings->bool($key) ? ' checked' : '') . '> ' . escape($text) . '</span></label>';
 $select = static function (string $key, string $label) use ($settings): string {
     $options = '';
@@ -62,7 +62,7 @@ echo '<form class="bet-settings" method="post" action="' . escape(Url::currentBa
         . $toggle('be_minsidebar', 'Sidebar minimieren', 'rechte Spalte im Editiermodus, öffnet beim Überfahren')
         . $toggle('be_collapse_addons', 'AddOns einklappen', 'Menüblock „AddOns“ aufklappbar')
         . $toggle('be_collapse_yformmanager', 'Tabellen einklappen', 'Menüblock der YForm-Tabellen aufklappbar')
-        . $toggle('be_gototop', 'Nach oben', 'Schaltfläche beim Scrollen')
+        . $toggle('be_gototop', 'Nach oben', 'Schaltfläche beim Scrollen', ' bet-group')
         . $toggle('be_metatab', 'Metadaten-Reiter', 'Artikel-Metadaten in eigenem Reiter statt in der rechten Spalte')
         . $toggle('be_preview', 'Vorschau-Reiter', 'Website im Artikel in Gerätegrößen ansehen'))
     . $panel('Zeitsteuerung für Blöcke',

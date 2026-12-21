@@ -8,6 +8,7 @@ use Redaxo\Core\ApiFunction\AsApiFunction;
 use Redaxo\Core\ApiFunction\Exception\ApiFunctionException;
 use Redaxo\Core\ApiFunction\Result;
 use Redaxo\Core\Content\Article;
+use Redaxo\Core\Content\ArticleRevision;
 use Redaxo\Core\Content\ArticleSlice;
 use Redaxo\Core\Core;
 use Redaxo\Core\Database\Sql;
@@ -41,6 +42,11 @@ final class SaveApi extends ApiFunction
             self::time(Request::post('from', 'string')),
             self::time(Request::post('to', 'string')),
         );
+
+        // sonst kennt der Core die Änderung nicht und bietet kein Veröffentlichen an
+        if (ArticleRevision::WORK === $sql->getIntValue('revision')) {
+            ArticleRevision::refresh($article->id, $article->languageId);
+        }
 
         Response::cleanOutputBuffers();
         Response::sendJson(['saved' => true]);

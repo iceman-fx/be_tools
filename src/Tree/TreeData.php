@@ -16,12 +16,15 @@ use Redaxo\Core\Security\User;
 final class TreeData
 {
     private readonly User $user;
-    private readonly bool $workVersion;
+    /** @var array<int, true> Artikel mit unveröffentlichten Änderungen; nur sie haben eine eigene Arbeitsversion zum Ansehen */
+    private readonly array $changed;
 
     public function __construct(private readonly int $languageId)
     {
         $this->user = Core::requireUser();
-        $this->workVersion = true === Core::getConfig('article_work_version', false);
+        $this->changed = true === Core::getConfig('article_work_version', false)
+            ? array_fill_keys(array_column(ArticleRevision::findChanged($this->languageId), 'articleId'), true)
+            : [];
     }
 
     /** @return list<array<string, mixed>> */
@@ -94,7 +97,7 @@ final class TreeData
                 'func' => ['copyContent[]', 'copyArticle[]', 'article2category[]', 'article2startarticle[]', 'moveArticle[]', 'moveCategory[]'],
             ]),
         ];
-        if ($this->workVersion) {
+        if (isset($this->changed[$article->id])) {
             $node['preview'] = Url::article($article->id, $this->languageId, ['rex_version' => ArticleRevision::WORK]);
         }
 

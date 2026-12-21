@@ -15,8 +15,8 @@ use Redaxo\Core\Security\ContentSecurityPolicy;
 use function Redaxo\Core\View\escape;
 
 /**
- * Reiter im Artikel, der die Website in Gerätegrößen zeigt (wie mf_responsive_preview). Er zeigt die Version, die
- * für den Artikel gerade gewählt ist, sonst die Live-Version. Das Fenster baut assets/preview.js.
+ * Reiter im Artikel, der die Website in Gerätegrößen zeigt (wie mf_responsive_preview). Er zeigt die Arbeitsversion, wenn
+ * sie unveröffentlichte Änderungen hat, sonst die Live-Version. Das Fenster baut assets/preview.js.
  */
 final class PreviewTab
 {
@@ -52,8 +52,9 @@ final class PreviewTab
         if (!$article) {
             return '';
         }
+        // die Arbeitsversion nur, wenn sie unveröffentlichte Änderungen hat; sonst ist die Live-Version dasselbe
         $work = Core::getConfig('article_work_version', false)
-            && ArticleRevision::WORK === ArticleRevision::getSessionArticleRevision($article->id);
+            && [] !== ArticleRevision::findChanged($article->languageId, $article->id);
         $url = Url::article($article->id, $article->languageId, $work ? ['rex_version' => ArticleRevision::WORK] : []);
 
         // liegt der Artikel auf einer anderen Domain, muss die Richtlinie des Backends den Rahmen erlauben

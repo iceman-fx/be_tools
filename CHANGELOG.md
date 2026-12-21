@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-beta.5
+
+- Angepasst an die neue Versionsverwaltung von REDAXO 6 (Arbeitsversion wird veröffentlicht): Die Vorschau brach den Editor mit einem Fehler ab.
+- Vorschau und Strukturbaum zeigen die Arbeitsversion nur, wenn sie unveröffentlichte Änderungen hat.
+- Zeitsteuerung: wird in der Arbeitsversion gesetzt und gilt nach dem Veröffentlichen.
+- Mehr Abstand in den Einstellungen.
+
 ## 2.0.0-beta.4
 
 - Neu (abschaltbar, Standard aus): Reiter mit Vorschau der Website in Gerätegrößen, als Ersatz für mf_responsive_preview. Er zeigt die gewählte Version des Artikels (Arbeits- oder Liveversion).
