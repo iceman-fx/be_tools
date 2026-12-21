@@ -1,6 +1,9 @@
 # Backend-Tools
 
 ## Changelog
+<b>Version 1.10.1</b>
+- Fehler behoben: Reiter "Metadaten" wurde bei älteren REDAXO-Versionen außerhalb des Layouts dargestellt
+
 <b>Version 1.10.0</b>
 - Neu: Reiter "Metadaten" im Artikel (statt Sidebar, wie bei structure_tweaks); legt keinen zweiten an, wenn structure_tweaks ihn schon anlegt
 - Neu: Reiter "Vorschau in Gerätegrößen" (Smartphone, Tablet, Laptop, Desktop, XL, frei einstellbar); zeigt die Arbeitsversion, wenn sie gerade bearbeitet wird, sonst die Live-Version

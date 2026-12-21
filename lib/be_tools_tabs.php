@@ -2,7 +2,7 @@
 /*
 	Redaxo-Addon Backend-Tools
 	Reiter im Artikel: Metadaten und Vorschau in Gerätegrößen
-	v1.10.0
+	v1.10.1
 	by Falko Müller @ 2026
 */
 

@@ -2,7 +2,7 @@
 /*
 	Redaxo-Addon Backend-Tools
 	Reiter "Metadaten" im Artikel (ersetzt das Formular der Sidebar)
-	v1.10.0
+	v1.10.1
 	by Falko Müller @ 2026
 */
 
@@ -57,4 +57,4 @@ $fragment->setVar('body', $panel, false);
 $fragment->setVar('buttons', $buttons, false);
 $content .= $fragment->parse('core/page/section.php');
 
-echo '<form action="' . $context->getUrl() . '" method="post" enctype="multipart/form-data">' . $content . '</form>';
+return '<form action="' . $context->getUrl() . '" method="post" enctype="multipart/form-data">' . $content . '</form>';
