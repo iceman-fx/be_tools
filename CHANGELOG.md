@@ -1,6 +1,12 @@
 # Backend-Tools
 
 ## Changelog
+<b>Version 1.10.0</b>
+- Neu: Reiter "Metadaten" im Artikel (statt Sidebar, wie bei structure_tweaks); legt keinen zweiten an, wenn structure_tweaks ihn schon anlegt
+- Neu: Reiter "Vorschau in Gerätegrößen" (Smartphone, Tablet, Laptop, Desktop, XL, frei einstellbar); zeigt die Arbeitsversion, wenn sie gerade bearbeitet wird, sonst die Live-Version
+- Neu: Hinweis in den Einstellungen, wenn structure_tweaks oder mf_responsive_preview parallel aktiv sind
+- Beide Funktionen sind standardmäßig aus und lassen sich unter "Konfiguration Artikelseite" einschalten
+
 <b>Version 1.9.4</b>
 - Sicherheit: Namen im Strukturbaum werden maskiert
 - Sicherheit: Zeitsteuerung speichert nur mit CSRF-Token, Recht und Zugriff auf den Block

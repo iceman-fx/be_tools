@@ -40,6 +40,9 @@ elseif ($func == "save" && isset($_POST['submit'])):
         'be_mediapool_usesort'  => rex_post('be_mediapool_usesort'),
         'be_mediapool_sort'     => rex_post('be_mediapool_sort'),
 
+        'be_metatab'  				=> rex_post('be_metatab'),
+        'be_preview'  				=> rex_post('be_preview'),
+
         'be_slicetimer'  			=> rex_post('be_slicetimer'),
         'be_slicetimer_workversion' => rex_post('be_slicetimer_workversion'),
 		'be_slicetimer_infoblock' 	=> rex_post('be_slicetimer_infoblock'),
@@ -112,6 +115,36 @@ $config = be_tools::sanitizeConfig($config);
             <dl class="rex-form-group form-group"><dt></dt></dl>
 
             
+			<legend><?php echo $this->i18n('a1510_subheader_bas7'); ?></legend>
+
+			<dl class="rex-form-group form-group">
+				<dt><label for=""><?php echo $this->i18n('a1510_bas_metatab'); ?></label></dt>
+				<dd>
+					<div class="checkbox toggle">
+					<label for="be_metatab">
+						<input name="be_metatab" type="checkbox" id="be_metatab" value="checked" <?php echo @$config['be_metatab']; ?> /> <?php echo $this->i18n('a1510_bas_metatab_info'); ?>
+					</label>
+					</div>
+					<?php if (be_tools_tabs::structureTweaksHasMetaTab()): ?><p class="help-block text-warning"><?php echo $this->i18n('a1510_note_structure_tweaks'); ?></p><?php endif; ?>
+				</dd>
+			</dl>
+
+
+			<dl class="rex-form-group form-group">
+				<dt><label for=""><?php echo $this->i18n('a1510_bas_preview'); ?></label></dt>
+				<dd>
+					<div class="checkbox toggle">
+					<label for="be_preview">
+						<input name="be_preview" type="checkbox" id="be_preview" value="checked" <?php echo @$config['be_preview']; ?> /> <?php echo $this->i18n('a1510_bas_preview_info'); ?>
+					</label>
+					</div>
+					<?php if (be_tools_tabs::previewAddonActive()): ?><p class="help-block text-warning"><?php echo $this->i18n('a1510_note_mf_preview'); ?></p><?php endif; ?>
+				</dd>
+			</dl>
+
+			<dl class="rex-form-group form-group"><dt></dt></dl>
+            <dl class="rex-form-group form-group"><dt></dt></dl>
+
 			<legend><?php echo $this->i18n('a1510_subheader_bas6'); ?> &nbsp; (<a href="javascript:;" onclick="jQuery('#options4').toggle();"><?php echo $this->i18n('a1510_showbox'); ?></a>)</legend>
             <div class="hiddencontent" id="options4">            
             

@@ -1,0 +1,15 @@
+/* Vorschau in Gerätegrößen */
+html.bet-preview-open, html.bet-preview-open body { overflow: hidden; }
+.bet-preview[open] { display: flex; flex-direction: column; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(18, 22, 30, .94); color: #fff; }
+.bet-preview-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 8px 56px; }
+.bet-preview-button { min-width: 38px; height: 34px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 16px; cursor: pointer; }
+.bet-preview-button:hover { background: rgba(255, 255, 255, .22); }
+.bet-preview-button[aria-pressed="true"] { background: #4b9ad9; color: #fff; }
+.bet-preview-button:has(.bet-preview-close) { position: absolute; top: 8px; right: 12px; }
+.bet-preview-input { width: 5.5em; height: 34px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #fff; text-align: center; }
+.bet-preview-scale { min-width: 3.5em; color: #aab; font-size: .85em; }
+.bet-preview-stage { flex: 1; min-height: 0; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding-top: 8px; }
+.bet-preview-device { position: relative; flex: none; background: #fff; box-shadow: 0 6px 30px rgba(0, 0, 0, .5); }
+.bet-preview-frame { display: block; border: 0; transform-origin: 0 0; background: #fff; }
+.bet-preview-handle { position: absolute; right: -14px; bottom: -14px; width: 16px; height: 16px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; cursor: nwse-resize; touch-action: none; }
+.bet-dragging .bet-preview-frame { pointer-events: none; }

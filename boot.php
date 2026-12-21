@@ -164,6 +164,11 @@ if (rex::isBackend() && rex::getUser()):
 	endif;
 
 
+	//Reiter im Artikel: Metadaten, Vorschau in Gerätegrößen
+	if (@$config['be_metatab'] == 'checked')	{ be_tools_tabs::initMetaTab(); }
+	if (@$config['be_preview'] == 'checked')	{ be_tools_tabs::initPreview(); }
+
+
 	//Tree einbinden
 	$tmp = @$config['be_tree'];
 	if (preg_match("/(top|left|right)/i", $tmp)):

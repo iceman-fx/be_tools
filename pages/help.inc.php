@@ -47,6 +47,13 @@
                     <p>Die Option &quot;Sidebar minimieren&quot; verringert die Breite der Sidebar, um diese beim Überfahren mit der Maus vollständig anzuzeigen.</p>
                     <p>Die Option &quot;Nach oben-Button&quot; zeigt bei langen Seiten eine Schaltfläche an, um die Seite per Klick nach oben zu scrollen.</p>
 
+                    <h3>Bereich &quot;Artikelseite&quot;:</h3>
+                    <p>Die Option &quot;Metadaten-Reiter&quot; legt im Artikel einen eigenen Reiter &quot;Metadaten&quot; an. Das Formular der Metadaten verschwindet dafür aus der Sidebar, Erstellt, Geändert und Status bleiben dort stehen.<br>
+                      Legt das Addon &quot;structure_tweaks&quot; den Reiter bereits an, wird kein zweiter erzeugt.</p>
+                    <p>Die Option &quot;Vorschau&quot; zeigt im Artikel einen Reiter mit Smartphone-Symbol. Er öffnet die Website in einem Rahmen über dem Backend, wahlweise als Smartphone, Tablet, Laptop oder Desktop,
+                      mit frei einstellbarer Breite und Höhe (auch per Ziehen an der Ecke). Mit der Taste Esc schließen Sie die Vorschau.<br>
+                      Bearbeiten Sie gerade die Arbeitsversion, zeigt die Vorschau diese, sonst die Live-Version. Das Addon &quot;mf_responsive_preview&quot; wird dadurch überflüssig.</p>
+
 
 <p>&nbsp;</p>
                     

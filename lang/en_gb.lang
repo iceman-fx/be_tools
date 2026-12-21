@@ -165,3 +165,13 @@ a1510_emptyfield = empty or invalid
 a1510_charslenfield = is too short
 
 a1510_js_confirm = Do you really want to install the module?
+
+a1510_subheader_bas7 = Article page settings
+a1510_bas_metatab = Metadata tab
+a1510_bas_metatab_info = Edit the article metadata in a tab of its own instead of the sidebar
+a1510_bas_preview = Preview
+a1510_bas_preview_info = Show the "Preview in device sizes" tab (smartphone, tablet, laptop, desktop)
+a1510_note_structure_tweaks = Note: the addon "structure_tweaks" already creates the metadata tab. As long as it does, Backend Tools does not add a second one. Switch the option off there to use this tab.
+a1510_note_mf_preview = Note: the addon "mf_responsive_preview" is installed and shows a preview of its own. It is no longer needed and should be removed (its previewer/index.php can be called without login).
+a1510_preview_title = Preview in device sizes
+a1510_preview_nojs = The preview opens from the tab and needs JavaScript.

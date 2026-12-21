@@ -165,3 +165,13 @@ a1510_emptyfield = leer oder ungültig
 a1510_charslenfield = ist zu kurz
 
 a1510_js_confirm = Wollen Sie das Modul wirklich installieren?
+
+a1510_subheader_bas7 = Konfiguration Artikelseite
+a1510_bas_metatab = Metadaten-Reiter
+a1510_bas_metatab_info = Metadaten des Artikels in einem eigenen Reiter statt in der Sidebar bearbeiten
+a1510_bas_preview = Vorschau
+a1510_bas_preview_info = Reiter "Vorschau in Gerätegrößen" anzeigen (Smartphone, Tablet, Laptop, Desktop)
+a1510_note_structure_tweaks = Hinweis: Das Addon "structure_tweaks" legt den Metadaten-Reiter bereits an. Solange das so bleibt, legt Backend-Tools keinen zweiten an. Schalten Sie die Option dort aus, um diesen Reiter zu nutzen.
+a1510_note_mf_preview = Hinweis: Das Addon "mf_responsive_preview" ist installiert und zeigt eine eigene Vorschau. Es wird nicht mehr gebraucht und sollte entfernt werden (sein Aufruf previewer/index.php ist ohne Anmeldung erreichbar).
+a1510_preview_title = Vorschau in Gerätegrößen
+a1510_preview_nojs = Die Vorschau öffnet sich über den Reiter und braucht JavaScript.
