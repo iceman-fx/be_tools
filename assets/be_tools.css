@@ -42,7 +42,9 @@
 .bet-tree-box .wb-row .wb-node { box-sizing: border-box; padding-right: 14px; display: flex; align-items: center; }
 .bet-tree-box .wb-node > i { flex: none; }
 .bet-tree-box .wb-node > i.wb-icon { width: 18px; margin-right: 5px; text-align: center; color: var(--rex-color-link); }
-.bet-tree-box .wb-node > .bet-off { flex: none; margin-left: 6px; font-size: 12px; }
+.bet-tree-box .wb-node > .bet-off { flex: none; margin-right: 5px; font-size: 12px; }
+/* offline: wie in REDAXO 5 rot, mit der Gefahrenfarbe des Cores für Text (hell und dunkel), dazu das Symbol */
+.bet-tree-box .wb-row.bet-offline .wb-title, .bet-tree-box .wb-node > .bet-off { color: var(--rex-color-danger-text); }
 .bet-tree-box .wb-node > i.wb-expander { color: var(--rex-color-text-muted); font-size: 11px; }
 .bet-tree-box .wb-node > i.wb-indent { position: relative; align-self: stretch; }
 /* Dreiecke mittig über der senkrechten Linie; die Linien füllen die ganze Zeilenhöhe */

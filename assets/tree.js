@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!d.online && !off) {
                 off = element('span', 'bet-off');
                 off.innerHTML = '<i class="rex-icon fa-solid fa-eye-slash" aria-hidden="true"></i><span class="rex-u-visually-hidden"> (offline)</span>';
-                e.nodeElem.querySelector('.wb-title')?.after(off);
+                e.nodeElem.querySelector('.wb-title')?.before(off); // vor dem Namen: bleibt auch bei langen Namen sichtbar
             } else if (d.online && off) {
                 off.remove();
             }
@@ -160,7 +160,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         },
         keydown: (e) => {
             const key = e.event.key;
-            if (key === 'Enter') { location.href = openUrl(e.node.data); return false; }
+            if (key === 'Enter') {
+                // nach dem Laden der Seite gehört der Fokus wieder in den Baum
+                store.set('refocus', String(Date.now()));
+                location.href = openUrl(e.node.data);
+                return false;
+            }
+            // Leertaste klappt auf und zu (Pfeil rechts/links ebenso), ohne die Seite zu laden
+            if (key === ' ' && e.node.children) { e.node.setExpanded(!e.node.isExpanded()); return false; }
             if (cfg.menu && (key === 'ContextMenu' || (key === 'F10' && e.event.shiftKey))) {
                 e.event.preventDefault();
                 const rect = box.querySelector('.wb-row.wb-focus, .wb-row.wb-active')?.getBoundingClientRect() ?? box.getBoundingClientRect();
@@ -182,6 +189,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (node.children) await node.setExpanded(true, { noAnimation: true });
             await node.setActive(true, { noEvents: true });
         }
+    }
+
+    if (Date.now() - Number(store.get('refocus') || 0) < 15000) {
+        store.set('refocus', '0');
+        box.focus({ preventScroll: true });
+        tree.getActiveNode()?.setFocus();
     }
 
     let timer;

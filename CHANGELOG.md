@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0-beta.7
+
+- Strukturbaum: Offline-Artikel in der Gefahrenfarbe des Cores (wie unter REDAXO 5 rot), das Symbol steht vor dem Namen und bleibt auch bei langen Namen sichtbar.
+- Strukturbaum: Leertaste klappt Kategorien auf und zu; nach Enter und dem Laden der Seite liegt der Fokus wieder im Baum. Die Tasten stehen in der Hilfe.
+
 ## 2.0.0-beta.6
 
 - Strukturbaum: Startartikel nicht mehr fett, Offline-Artikel nicht mehr kursiv und blass, stattdessen ein Symbol mit Text für Screenreader (nicht nur über Farbe erkennbar).
