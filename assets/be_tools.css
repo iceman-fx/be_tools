@@ -23,7 +23,10 @@
 .bet-tree .bet-tree-card { display: flex; flex-direction: column; margin: 15px 0; min-height: 0; }
 .bet-tree .bet-tree-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .bet-tree-title { color: inherit; font-weight: 600; }
-.bet-tree-toggle { border: 0; background: none; color: inherit; cursor: pointer; padding: 0 4px; }
+.bet-tree-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border: 0; background: none; color: inherit; cursor: pointer; padding: 0 4px; line-height: 1; }
+.bet-tree-toggle .rex-icon { display: block; margin: 0; line-height: 1; }
+.bet-tree.bet-closed .bet-tree-head { justify-content: center; }
+.bet-tree.bet-closed .bet-tree-toggle { width: 100%; }
 .bet-tree .bet-tree-content { display: flex; flex-direction: column; gap: 8px; padding: 8px; min-height: 0; background: var(--rex-color-surface-subtle); }
 .bet-tree .rex-input.bet-tree-search { height: 30px; padding: 3px 8px; font-size: 13px; border-color: var(--rex-color-border); box-shadow: none; }
 .bet-tree-status { margin: 0; font-size: 90%; color: var(--rex-color-text-muted); }
